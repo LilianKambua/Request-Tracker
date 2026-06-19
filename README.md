@@ -20,8 +20,6 @@ A small web app for submitting and triaging requests &mdash; bugs, feature reque
 
 Plain HTML, CSS, and vanilla JavaScript (ES6+). No framework, no build step, no dependencies. The only external resource is a Google Fonts stylesheet link (Space Grotesk / Inter / IBM Plex Mono) &mdash; if that's unreachable for any reason, the page falls back to the system font and still works.
 
-This was a deliberate choice, not a fallback: the brief explicitly says not to reach for a complicated stack just to impress, and a no-build static site is the easiest thing for a reviewer to open and trust at a glance, and the simplest thing to deploy anywhere.
-
 ## Project structure
 
 ```
