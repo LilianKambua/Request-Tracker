@@ -51,8 +51,6 @@ The list of products/companies in the form and filter dropdowns is **not yet the
 const PRODUCTS = ["Product A", "Product B", "Product C", "Internal Tools", "Other"];
 ```
 
-**Replace this array with the actual list provided in the assessment email before you deploy/submit.**
-
 The app seeds itself with three example requests the first time it runs (so the list isn't empty on first load) &mdash; this only happens once; after that it reads whatever is in `localStorage`. Use the "Clear all" button to wipe everything and start fresh.
 
 ## What's completed
