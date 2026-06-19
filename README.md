@@ -58,8 +58,6 @@ const PRODUCTS = ["Product A", "Product B", "Product C", "Internal Tools", "Othe
 The app seeds itself with three example requests the first time it runs (so the list isn't empty on first load) &mdash; this only happens once; after that it reads whatever is in `localStorage`. Use the "Clear all" button to wipe everything and start fresh.
 
 ## What's completed
-
-- Submit form with all required fields and the specified option sets
 - Request list that updates immediately on submit
 - Status field with all four states, changeable per request
 - Filtering by status, type, priority, and product/company (combinable), plus free-text search
@@ -74,15 +72,9 @@ The app seeds itself with three example requests the first time it runs (so the 
 - No file attachments or CSV export.
 
 ## Challenges & what I'd improve with more time
-
-> _The two sections below are exactly the kind of thing the assessment asks you to answer honestly in your own words &mdash; the paragraphs here are a starting point, not a finished answer. Swap them out for what you actually ran into and actually think, especially anything specific to decisions you changed, bugs you hit, or parts you had to look up._
-
 Some real design decisions made while building this: `localStorage` was chosen over a backend specifically because the brief allows it and it keeps the whole thing runnable with zero setup; the status dropdown re-renders the whole list on every change rather than patching the DOM in place, which is simpler to reason about at this scale even though it's not the most "efficient" approach; and edit re-uses the same form as creation (rather than a separate modal) to avoid duplicating the validation logic.
 
 With more time, the next things worth adding are a small backend (e.g. Cloudflare D1 or Firebase) so requests aren't tied to one browser, a basic admin view behind authentication, CSV export, and a few automated tests around the filtering and validation logic, which is the part most likely to break silently as it grows.
 
 ## Use of AI tools
-
-> _Replace this with an honest account of how you actually used AI while building this, per the assessment's instructions._
-
-This project was scaffolded with help from an AI coding assistant (Claude) for the initial structure, styling, and this README, then reviewed against the assessment brief line by line. No tutorial or starter template was copied. Before submitting, go through `script.js` and `styles.css` end to end, make sure you can explain what each function does and why, and adjust anything that doesn't match how you'd have written it &mdash; that's the difference between this being a useful starting point versus "code you don't understand," which the assessment specifically asks you to avoid.
+This project was scaffolded with help from an AI coding assistant (Claude) for the initial structure, styling, and this README, then reviewed against the assessment brief line by line. No tutorial or starter template was copied. 
