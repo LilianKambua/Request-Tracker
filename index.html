@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Request Tracker</title>
+  <meta name="description" content="Submit and track bugs, feature requests, feedback, and ideas." />
+
+  <!-- Favicon: small inline ticket icon, no extra file needed -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232F6F62'/%3E%3Cpath d='M8 13a2 2 0 100 4v4a1 1 0 001 1h14a1 1 0 001-1v-4a2 2 0 100-4v-4a1 1 0 00-1-1H9a1 1 0 00-1 1z' fill='%23F4F5F7'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 9.5a1.5 1.5 0 010-3V4a1 1 0 011-1h16a1 1 0 011 1v2.5a1.5 1.5 0 010 3v6a1.5 1.5 0 010 3V21a1 1 0 01-1 1H4a1 1 0 01-1-1v-2.5a1.5 1.5 0 010-3v-6z" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M14.5 4v16" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.5 2.5"/>
+          </svg>
+        </span>
+        <div>
+          <h1>Request Tracker</h1>
+          <p class="tagline">Log bugs, feature requests, feedback, and ideas &mdash; then triage them in one place.</p>
+        </div>
+      </div>
+      <dl class="stats" id="stats" aria-live="polite"></dl>
+    </header>
+
+    <main class="layout">
+
+      <!-- ===================== SUBMIT FORM ===================== -->
+      <section class="panel form-panel" aria-labelledby="form-heading">
+        <h2 id="form-heading"><span id="form-heading-text">New request</span></h2>
+
+        <form id="request-form" novalidate>
+
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" autocomplete="name" placeholder="Jane Doe" required />
+            <p class="field-error" id="error-name"></p>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="jane@example.com" required />
+            <p class="field-error" id="error-email"></p>
+          </div>
+
+          <div class="field">
+            <label for="product">Product / Company</label>
+            <select id="product" name="product" required>
+              <option value="" disabled selected>Select a product or company&hellip;</option>
+            </select>
+            <p class="field-error" id="error-product"></p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="type">Request type</label>
+              <select id="type" name="type" required>
+                <option value="" disabled selected>Select type&hellip;</option>
+                <option value="Bug">Bug</option>
+                <option value="Feature Request">Feature Request</option>
+                <option value="General Feedback">General Feedback</option>
+                <option value="Partnership">Partnership</option>
+                <option value="Other">Other</option>
+              </select>
+              <p class="field-error" id="error-type"></p>
+            </div>
+
+            <div class="field">
+              <label for="priority">Priority</label>
+              <select id="priority" name="priority" required>
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+              </select>
+              <p class="field-error" id="error-priority"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Describe the bug, idea, or feedback in a bit of detail&hellip;" required></textarea>
+            <p class="field-error" id="error-message"></p>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="submit-btn" class="btn-primary">Submit request</button>
+            <button type="button" id="cancel-edit-btn" class="btn-secondary hidden">Cancel edit</button>
+          </div>
+
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- ===================== REQUEST LIST ===================== -->
+      <section class="panel list-panel" aria-labelledby="list-heading">
+        <div class="list-panel-header">
+          <h2 id="list-heading">Requests</h2>
+          <button type="button" id="clear-all-btn" class="btn-text">Clear all</button>
+        </div>
+
+        <div class="filters" role="search" aria-label="Filter requests">
+          <input type="search" id="search-input" placeholder="Search name, email, or message&hellip;" aria-label="Search requests" />
+
+          <div class="filter-selects">
+            <select id="filter-status" aria-label="Filter by status">
+              <option value="">All statuses</option>
+              <option>New</option>
+              <option>In Review</option>
+              <option>Resolved</option>
+              <option>Rejected</option>
+            </select>
+
+            <select id="filter-type" aria-label="Filter by request type">
+              <option value="">All types</option>
+              <option>Bug</option>
+              <option>Feature Request</option>
+              <option>General Feedback</option>
+              <option>Partnership</option>
+              <option>Other</option>
+            </select>
+
+            <select id="filter-priority" aria-label="Filter by priority">
+              <option value="">All priorities</option>
+              <option>Low</option>
+              <option>Medium</option>
+              <option>High</option>
+            </select>
+
+            <select id="filter-product" aria-label="Filter by product or company">
+              <option value="">All products</option>
+            </select>
+          </div>
+
+          <button type="button" id="reset-filters-btn" class="btn-text">Reset filters</button>
+        </div>
+
+        <p class="result-count" id="result-count" aria-live="polite"></p>
+
+        <ul class="request-list" id="request-list"></ul>
+        <p class="empty-state" id="empty-state" hidden>No requests match your filters.</p>
+      </section>
+
+    </main>
+
+    <footer class="app-footer">
+      <p>Built for the Request Tracker assessment. Data is stored locally in this browser (localStorage) &mdash; nothing is sent to a server.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
